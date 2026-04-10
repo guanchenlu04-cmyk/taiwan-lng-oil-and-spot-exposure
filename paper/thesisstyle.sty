@@ -1,0 +1,160 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesisstyle}[2026/04/10 Thesis Style]
+
+\RequirePackage[margin=1in,
+                nohead,
+                includeheadfoot,
+                letterpaper]{geometry} 
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsthm}
+\RequirePackage{amsmath,amssymb,amsfonts}
+\RequirePackage{amscd}
+\RequirePackage{calc}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{verbatim}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{pdflscape}
+\RequirePackage{xcolor}
+
+\RequirePackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{
+    breaklinks=true
+}
+\urlstyle{same}
+
+\long\def\@makefntext#1{%
+  {\scriptsize
+  \parindent 0.8em%
+  \noindent
+  \hb@xt@1.4em{\hss\@makefnmark}%
+  #1}%
+}
+
+\counterwithout{footnote}{chapter}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Illustrations}
+
+\newcommand{\supervisor}[1]{%
+  \expandafter\gdef\csname supervisor@\endcsname{#1}}
+\newcommand{\supervisortitle}[1]{%
+  \expandafter\gdef\csname supervisortitle@\endcsname{#1}}
+
+\renewcommand\maketitle{\par
+  \begingroup
+     \singlespace
+      \@maketitle
+      \pagenumbering{roman}
+  \endgroup
+  \clearpage
+}
+
+\newcommand{\@maketitle}{%
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    \begin{singlespacing}
+
+    {\Large\bfseries \@title\par}
+    \vskip 1.1cm
+
+    {\Large \@author\par}
+    \vskip 0.45cm
+
+    {A Thesis Submitted in Partial Fulfillment of the Requirements\par}
+    \vskip 0.45cm
+    {for the Honors Program in Economics\par}
+    \vskip 0.45cm
+    {Rice University\par}
+    \vskip 1.0cm
+
+    {\@date\par}
+    \vskip 1.2cm
+
+    \textbf{Advised By:}\par
+    \csname supervisor@\endcsname\par
+    \csname supervisortitle@\endcsname\par
+
+    \end{singlespacing}
+  \end{center}
+  \vspace*{\fill}
+}
+
+\setcounter{secnumdepth}{0}
+
+\newcommand{\singlespace}{%
+  \renewcommand{\baselinestretch}{1}\selectfont
+}
+
+\newcommand{\doublespace}{%
+  \renewcommand{\baselinestretch}{1.6}\selectfont
+}
+
+\newenvironment{singlespacing}{%
+  \begingroup
+  \singlespace
+}{%
+  \par\endgroup
+}
+
+\newenvironment{doublespacing}{%
+  \begingroup
+  \doublespace
+}{%
+  \par\endgroup
+}
+
+\newcommand{\acknowledgement}[1]{%
+    \expandafter\gdef\csname acknowledgement@\endcsname{#1}}
+
+\renewcommand{\abstract}[1]{%
+    \expandafter\gdef\csname abstract@\endcsname{#1}}
+
+\newcommand{\makeacknowledgementabstract}{%
+   \clearpage
+   \begin{center}%
+   \href{../research_notebook.md}{\textcolor{blue}{\underline{\textbf{Link to Research Notebook}}}}%
+   \end{center}%
+   \vskip 1.2em%
+   \phantomsection
+   \addcontentsline{toc}{chapter}{Acknowledgement}%
+   \begin{center}%
+   \textbf{Acknowledgement}%
+   \end{center}%
+   {\csname acknowledgement@\endcsname}%
+   \vskip 1.2em%
+   \phantomsection
+   \addcontentsline{toc}{chapter}{Abstract}%
+   \begin{center}%
+   \textbf{Abstract}%
+   \end{center}%
+   {\csname abstract@\endcsname}%
+   \clearpage%
+}
+
+\newenvironment{mainf}{%
+  \newpage%
+  \pagenumbering{arabic}%
+  \pagestyle{plain}%
+  \doublespace%
+}{}
+
+\newenvironment{append}{
+\renewcommand{\thechapter}{\Alph{chapter}}
+\setcounter{chapter}{0}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+}{}
+
+\newenvironment{bibliof}{%
+\singlespace%
+\renewcommand\bibname{Bibliography}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+}{}

@@ -1,0 +1,34 @@
+\contentsline {chapter}{Acknowledgement}{ii}{section*.1}%
+\contentsline {chapter}{Abstract}{ii}{section*.2}%
+\contentsline {section}{\numberline {1.}Introduction}{1}{section.4}%
+\contentsline {section}{\numberline {2.}Literature Review}{3}{section.9}%
+\contentsline {subsection}{\numberline {2.1}Long-Term Contracts and Oil Indexation in Asian LNG}{3}{subsection.10}%
+\contentsline {subsection}{\numberline {2.2}The Rise of JKM and Mixed Pricing}{4}{subsection.12}%
+\contentsline {subsection}{\numberline {2.3}Empirical Evidence on LNG Pricing}{5}{subsection.13}%
+\contentsline {subsection}{\numberline {2.4}Research Contribution}{5}{subsection.14}%
+\contentsline {section}{\numberline {3.}Data}{5}{section.15}%
+\contentsline {subsection}{\numberline {3.1}Trade Data and LNG Import Price Construction}{5}{subsection.16}%
+\contentsline {subsection}{\numberline {3.2}Selection of Supplier Countries}{6}{subsection.19}%
+\contentsline {subsection}{\numberline {3.3}Benchmark Prices}{8}{subsection.23}%
+\contentsline {section}{\numberline {4.}Methodology}{8}{section.25}%
+\contentsline {subsection}{\numberline {4.1}Specification in Levels}{9}{subsection.28}%
+\contentsline {subsection}{\numberline {4.2}Contract Timing Controls}{9}{subsection.29}%
+\contentsline {subsection}{\numberline {4.3}Inference and Diagnostics}{10}{subsection.30}%
+\contentsline {subsection}{\numberline {4.4}Dynamic OLS Specifications}{11}{subsection.32}%
+\contentsline {subsection}{\numberline {4.5}Limitations}{11}{subsection.34}%
+\contentsline {section}{\numberline {5.}Results}{12}{section.35}%
+\contentsline {subsection}{\numberline {5.1}Route-Level Benchmark Loadings}{12}{subsection.36}%
+\contentsline {subsection}{\numberline {5.2}Cross-Route Comparison: Pooled Regression and Equality Effects Tests}{15}{subsection.39}%
+\contentsline {subsection}{\numberline {5.3}What Contract Timing Controls Add}{17}{subsection.43}%
+\contentsline {subsection}{\numberline {5.4}Diagnostics and Robustness}{18}{subsection.44}%
+\contentsline {section}{\numberline {6.}Conclusion}{19}{section.46}%
+\contentsline {chapter}{Bibliography}{21}{section*.48}%
+\setcounter {tocdepth}{0}
+\setcounter {tocdepth}{0}
+\contentsline {chapter}{Appendix 1: Diagnostics}{22}{section*.50}%
+\contentsline {chapter}{Appendix 2: Cointegration}{24}{section*.51}%
+\contentsline {chapter}{Appendix 3: Joint Dynamic Model Summary}{25}{section*.52}%
+\contentsline {chapter}{Appendix 4: Route-Level Regression Tables}{26}{section*.53}%
+\contentsline {chapter}{Appendix 5: Estimated Error Terms by Route}{34}{section*.54}%
+\contentsline {chapter}{Appendix 6: Contract Evidence}{35}{chapter*.55}%
+\contentsline {chapter}{Appendix 7: Functional Form and Lag Robustness}{35}{section*.59}%

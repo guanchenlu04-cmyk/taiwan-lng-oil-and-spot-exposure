@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agerton(2017)]{Agerton2017}
+Mark Agerton.
+\newblock Global {LNG} pricing terms and revisions: An empirical analysis.
+\newblock \emph{The Energy Journal}, 38\penalty0 (1):\penalty0 133--166, 2017.
+\newblock \doi{10.5547/01956574.38.1.mage}.
+
+\bibitem[Alim et~al.(2018)Alim, Hartley, and Lan]{AlimHartleyLan2018}
+Fariha Alim, Peter~R. Hartley, and Yimin Lan.
+\newblock Asian spot prices for {LNG} and other energy commodities.
+\newblock \emph{The Energy Journal}, 39\penalty0 (1):\penalty0 123--141, 2018.
+\newblock \doi{10.5547/01956574.39.1.fali}.
+
+\bibitem[Ason(2019)]{Ason2019}
+Agnieszka Ason.
+\newblock Price reviews and arbitrations in {Asian LNG} markets.
+\newblock OIES Paper NG 144, Oxford Institute for Energy Studies, Oxford, 2019.
+
+\bibitem[Bai and Perron(2003)]{BaiPerron2003}
+Jushan Bai and Pierre Perron.
+\newblock Computation and analysis of multiple structural change models.
+\newblock \emph{Journal of Applied Econometrics}, 18\penalty0 (1):\penalty0 1--22, 2003.
+\newblock \doi{10.1002/jae.659}.
+
+\bibitem[Brito and Hartley(2007)]{BritoHartley2007}
+Dagobert~L. Brito and Peter~R. Hartley.
+\newblock Expectations and the evolving world gas market.
+\newblock \emph{The Energy Journal}, 28\penalty0 (1):\penalty0 1--24, 2007.
+\newblock \doi{10.5547/ISSN0195-6574-EJ-Vol28-No1-1}.
+
+\bibitem[Choi and Heo(2017)]{ChoiHeo2017}
+Gyeongho Choi and Eunnyeong Heo.
+\newblock Estimating natural gas import price formulas in {Korea} and {Japan}.
+\newblock \emph{Energy Policy}, 109:\penalty0 676--685, 2017.
+\newblock \doi{10.1016/j.enpol.2017.07.033}.
+
+\bibitem[Hartley(2014)]{HartleyRecentDevelopments2014}
+Peter~R. Hartley.
+\newblock Recent developments in {LNG} markets.
+\newblock Technical report, Baker Institute for Public Policy, December 2014.
+\newblock URL \url{https://www.bakerinstitute.org/research/recent-developments-lng-markets}.
+
+\bibitem[Hartley(2015)]{Hartley2015}
+Peter~R. Hartley.
+\newblock The future of long-term {LNG} contracts.
+\newblock \emph{The Energy Journal}, 36\penalty0 (3):\penalty0 1--21, 2015.
+\newblock \doi{10.5547/01956574.36.3.1}.
+
+\bibitem[Hartley and Medlock~III(2014)]{HartleyMedlock2014}
+Peter~R. Hartley and Kenneth~B. Medlock~III.
+\newblock The relationship between crude oil and natural gas prices: The role of the exchange rate.
+\newblock \emph{The Energy Journal}, 35\penalty0 (2):\penalty0 25--44, 2014.
+\newblock \doi{10.5547/01956574.35.2.2}.
+
+\bibitem[Hartley et~al.(2008)Hartley, Medlock~III, and Rosthal]{HartleyMedlockRosthal2008}
+Peter~R. Hartley, Kenneth~B. Medlock~III, and Jennifer~E. Rosthal.
+\newblock The relationship of natural gas to oil prices.
+\newblock \emph{The Energy Journal}, 29\penalty0 (3):\penalty0 47--65, 2008.
+\newblock \doi{10.5547/ISSN0195-6574-EJ-Vol29-No3-3}.
+
+\bibitem[{International Energy Agency}(2023)]{IEA2023}
+{International Energy Agency}.
+\newblock Gas market lessons from the 2022--2023 energy crisis.
+\newblock Technical report, International Energy Agency, Paris, 2023.
+\newblock URL \url{https://www.iea.org/reports/gas-market-lessons-from-the-2022-2023-energy-crisis}.
+
+\bibitem[{Oxford Economics}(2026)]{OxfordEconomics2026}
+{Oxford Economics}.
+\newblock Silicon's achilles heel is energy supply.
+\newblock Technical report, Oxford Economics, March 2026.
+
+\bibitem[Ritz(2023)]{RitzEtAl2023}
+Robert~A. Ritz.
+\newblock Asia's fragmented future on {LNG} pricing.
+\newblock Technical report, Center on Global Energy Policy, Columbia University, 2023.
+\newblock URL \url{https://www.energypolicy.columbia.edu/asias-fragmented-future-on-lng-pricing/}.
+
+\bibitem[Rogers and Stern(2014)]{RogersStern2014}
+Howard~V. Rogers and Jonathan~P. Stern.
+\newblock Challenges to {JCC} pricing in asian {LNG} markets.
+\newblock OIES Paper NG 81, Oxford Institute for Energy Studies, Oxford, 2014.
+
+\bibitem[Shi and Variam(2016)]{ShiVariam2016}
+Xunpeng Shi and Hari~M. Variam.
+\newblock Gas and {LNG} trading hubs, hub indexation and destination flexibility in {East Asia}.
+\newblock \emph{Energy Policy}, 96:\penalty0 587--596, 2016.
+\newblock \doi{10.1016/j.enpol.2016.06.032}.
+
+\bibitem[Stern(2014)]{Stern2014}
+Jonathan~P. Stern.
+\newblock International gas pricing in {Europe} and {Asia}: A crisis of fundamentals.
+\newblock \emph{Energy Policy}, 64:\penalty0 43--48, 2014.
+\newblock \doi{10.1016/j.enpol.2013.05.127}.
+
+\bibitem[Vivoda(2014)]{Vivoda2014}
+Vlado Vivoda.
+\newblock Natural gas in {Asia}: Trade, markets and regional institutions.
+\newblock \emph{Energy Policy}, 74:\penalty0 80--90, 2014.
+\newblock \doi{10.1016/j.enpol.2014.08.004}.
+
+\bibitem[Vivoda(2019)]{Vivoda2019}
+Vlado Vivoda.
+\newblock {LNG} import diversification and energy security in {Asia}.
+\newblock \emph{Energy Policy}, 129:\penalty0 967--974, 2019.
+\newblock \doi{10.1016/j.enpol.2019.01.073}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Yang, Wu, and Luo]{ZhangYangWuLuo2023}
+Meng Zhang, Lei Yang, Guangyi Wu, and Xiliang Luo.
+\newblock Can the {JKM} benchmark price serve as an index in long-term {LNG} contracts?
+\newblock \emph{Energy}, 262:\penalty0 125426, 2023.
+\newblock \doi{10.1016/j.energy.2022.125426}.
+
+\end{thebibliography}

@@ -1,0 +1,34 @@
+
+\begin{tabular}{@{\extracolsep{5pt}}lcccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{4}{c}{\textit{Dependent variable:}} \\ 
+\cline{2-5} 
+\\[-1.8ex] & \multicolumn{4}{c}{LNG Import Price (USD/MMBtu)} \\ 
+ & Baseline & Timing controls & Dynamic OLS & Dynamic OLS + AR(1) \\ 
+\hline \\[-1.8ex] 
+ Lagged route price &  &  &  & 0.0198 \\ 
+  &  &  &  & (0.0979) \\ 
+  Henry Hub (t-2) & 1.0389$^{***}$ & 1.0696$^{***}$ & 0.6829$^{***}$ & 0.6610$^{***}$ \\ 
+  & (0.1607) & (0.1683) & (0.1977) & (0.1822) \\ 
+  JKM & 0.0959$^{***}$ & 0.0879$^{**}$ & 0.1483$^{**}$ & 0.1467$^{**}$ \\ 
+  & (0.0365) & (0.0387) & (0.0632) & (0.0680) \\ 
+  Delta Henry Hub (t-2) &  &  & 0.3377 & 0.3581$^{**}$ \\ 
+  &  &  & (0.2183) & (0.1812) \\ 
+  Delta JKM &  &  & $-$0.1721 & $-$0.1701 \\ 
+  &  &  & (0.1122) & (0.1190) \\ 
+  Contract start in force (2019-01) &  & 0.6257 & $-$0.0619 & $-$0.0649 \\ 
+  &  & (0.4232) & (0.3681) & (0.3655) \\ 
+  Constant & 4.3230$^{***}$ & 3.7824$^{***}$ & 4.8677$^{***}$ & 4.7837$^{***}$ \\ 
+  & (0.7244) & (0.6419) & (0.4367) & (0.5440) \\ 
+ \hline \\[-1.8ex] 
+Observations & 86 & 86 & 79 & 79 \\ 
+Adj. $R^2$ & 0.425 & 0.421 & 0.429 & 0.421 \\ 
+BG p-value & 0.891 & 0.866 & 0.874 & 0.735 \\ 
+PO p-value & <=0.01 & <=0.01 &  &  \\ 
+Dynamic lag spec &  &  & Both difference terms 0-0 & Both difference terms 0-0 \\ 
+Autoregression &  &  & - & AR(1) \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{4}{r}{Timing controls: Starts: 2019-01.} \\ 
+\end{tabular} 

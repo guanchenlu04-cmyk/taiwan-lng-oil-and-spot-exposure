@@ -1,0 +1,577 @@
+\documentclass[11pt]{report}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{thesisstyle}
+\usepackage{lmodern}
+
+\usepackage[nonamebreak,round]{natbib}
+\bibliographystyle{plainnat}
+
+\newsavebox{\appendixtablebox}
+
+\makeatletter
+\newcommand{\fitappendixtable}[1]{%
+\sbox{\appendixtablebox}{#1}%
+\begingroup
+\edef\appendixtablescale{\fpeval{
+  min(
+    0.985 * \strip@pt\linewidth / \strip@pt\wd\appendixtablebox,
+    0.84 * \strip@pt\textheight / \strip@pt\dimexpr\ht\appendixtablebox+\dp\appendixtablebox\relax
+  )
+}}%
+\scalebox{\appendixtablescale}{\usebox{\appendixtablebox}}%
+\endgroup
+}
+\newcommand{\appendixbottompagenumber}{%
+\vfill
+\begin{center}
+\small \thepage
+\end{center}
+}
+\makeatother
+
+\makeatletter
+\renewcommand{\bibsection}{%
+  \chapter*{\bibname}%
+  \vspace*{-2.3em}%
+}
+\let\l@section\l@chapter
+\makeatother
+
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+
+\title{Taiwan's LNG Import Portfolio: Oil-Linked and Spot-Linked Pricing Across Supplier Routes}
+\author{Koshi Lu}
+\date{April 2026}
+\supervisor{Tilsa Oré Mónago, Ph.D.}
+\supervisortitle{Fellow in Energy and Market Design\\Baker Institute Center for Energy Studies}
+
+\acknowledgement{I am deeply grateful to Dr. Tilsa Oré Mónago, whose guidance, patience, and generosity shaped this project at every stage. Her thoughtful feedback and steady encouragement made this work possible. I also thank Dr. Ken Medlock and Dr. Peter Hartley for their comments and insights, and the faculty and staff of the Department of Economics for their support throughout my time at Rice. Finally, I thank my family and friends for their constant love and encouragement. All errors are my own.}
+
+\abstract{Taiwan has diversified its LNG suppliers, but it is less clear whether those supplier routes look more oil linked or more spot linked in realized import prices. I use monthly Taiwan customs data to construct delivered LNG import prices by supplier in USD/MMBtu and regress each route's CIF price on a lagged Brent average and the Japan Korea Marker (JKM) jointly, with Newey-West standard errors and route specific GIIGNL contract timing controls. The main result is that most routes carry significant loadings on both benchmarks, but the balance differs sharply across suppliers. Qatar's delivered prices are the most oil leaning, with a negative conditional JKM loading once Brent is held constant. Australia, Indonesia, and Malaysia tilt strongly toward JKM. The United States, once cargo timing is corrected, loads most heavily on Henry Hub. Papua New Guinea is the most evenly balanced. Pooled equality tests across routes show that the strongest heterogeneity lies on the JKM side, not the oil side. An illustrative upper bound portfolio calculation is consistent with roughly \$3.7 billion in additional import expenditure during the 2021--2022 JKM surge. The policy implication is that energy security depends on whether Taiwan's supplier relationships diversify benchmark exposure, and not only on how many flags appear on the supplier list.}
+
+\newcommand{\appendixcountrytablepage}[2]{%
+\clearpage
+\newgeometry{left=0.3in,right=0.3in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begingroup
+\setlength{\tabcolsep}{2.5pt}%
+\renewcommand{\arraystretch}{0.92}%
+\begin{center}
+\normalsize\textbf{#1}\par
+\vspace{0.35em}
+\scriptsize
+\fitappendixtable{\input{#2}}%
+\end{center}
+\vfill
+\begin{center}
+\small \thepage
+\end{center}
+\endgroup
+\end{landscape}
+\restoregeometry
+}
+
+\newcommand{\appendixcountrytablepagescaled}[3]{%
+\clearpage
+\newgeometry{left=0.3in,right=0.3in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begingroup
+\setlength{\tabcolsep}{2.5pt}%
+\renewcommand{\arraystretch}{0.92}%
+\begin{center}
+\normalsize\textbf{#1}\par
+\vspace{0.35em}
+\scriptsize
+\scalebox{#3}{\fitappendixtable{\input{#2}}}%
+\end{center}
+\appendixbottompagenumber
+\endgroup
+\end{landscape}
+\restoregeometry
+}
+
+\newcommand{\appendixfullpagegraphic}[3]{%
+\clearpage
+\newgeometry{left=0.35in,right=0.35in,top=0.45in,bottom=0.45in}
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\normalsize\textbf{#1}\par
+\vspace{0.4em}
+\begin{minipage}{0.94\linewidth}
+\footnotesize #3
+\end{minipage}
+\vspace{0.7em}
+\includegraphics[width=0.97\linewidth,height=0.82\textheight,keepaspectratio]{#2}
+\end{center}
+\appendixbottompagenumber
+\end{landscape}
+\restoregeometry
+}
+
+\begin{document}
+\maketitle
+\setcounter{page}{2}
+
+\makeacknowledgementabstract
+\tableofcontents
+
+\begin{mainf}
+\section[Introduction]{Introduction}
+
+Taiwan imports over 99 percent of its fossil fuels and now runs its power grid without nuclear. The decade-long phase-out ended in May 2025 when Maanshan Unit~2, the last operating reactor, shut down. Natural gas was already supplying over 42 percent of electricity by then and had become the primary dispatchable source for baseload generation. Days after the shutdown, the Ministry of Economic Affairs (MOEA) projected gas share to rise to 52.2 percent for 2025.\footnote{MOEA Energy Administration, ``Energy Transition Policy Direction Remains Unchanged,'' \href{https://www.moea.gov.tw/MNS/english/news/}{https://www.moea.gov.tw/MNS/english/news/}.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{electricity_mix_comparison.pdf}
+\caption{Taiwan's Electricity Mix has Shifted Towards Gas}
+\label{fig:electricity_mix}
+\begin{minipage}{0.9\textwidth}
+\vspace{0.5em}
+\footnotesize \textit{Notes:} Calculated from MOEA's electricity generation data.
+\end{minipage}
+\end{figure}
+
+The industrial economy behind the grid sharpens the stakes. Taiwan holds roughly sixty percent of global semiconductor foundry capacity, and AI-driven demand now claims over twenty percent of Taipower's total load \citep{OxfordEconomics2026}. LNG storage covers ten to fourteen days of supply. A disruption at the import terminal propagates to the factory floor within two weeks. LNG procurement is therefore a national security question as much as a commercial one.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{OxfordEconomics_Graph.png}
+\caption{Taiwan chip production and LNG imports}
+\label{fig:oxford_chip_lng}
+\begin{minipage}{0.9\textwidth}
+\vspace{0.5em}
+\footnotesize \textit{Source:} Oxford Economics, Taipower, and Taiwan's Ministry of Economic Affairs.
+\end{minipage}
+\end{figure}
+
+Taiwan has spent the past decade widening its supplier base. In 2012, Qatar alone delivered almost half of all imports. By 2024, Australia had taken the lead at roughly 38 percent, Qatar had fallen to around 25 percent, and both the United States and Papua New Guinea had entered the portfolio with meaningful volume.\footnote{Energy Administration, Ministry of Economic Affairs, ``Sources of Imported LNG (\%),'' \href{https://www.moeaea.gov.tw/ECW/main/content/wHandMenuFile.ashx?file_id=11994}{https://www.moeaea.gov.tw}.} On standard measures of supplier concentration, this reads as a successful diversification story. The Herfindahl-Hirschman Index (HHI) for Taiwan's LNG supply fell sharply between 2012 and 2023.
+
+A lower HHI leaves a harder question untouched. The index records how many countries Taiwan buys from, and says nothing about how those countries price their gas. This paper takes up the second question. Energy security has three dimensions: availability of supply, accessibility under disruption, and affordability under price volatility \citep{Vivoda2019}. Pricing diversification sits inside the affordability dimension and has received far less attention from policymakers than supplier diversification.
+
+Every LNG contract ties the price Taiwan pays to an underlying benchmark---crude oil, the regional spot market, or a foreign gas hub. When several suppliers reference the same benchmark, the import bill inherits whatever volatility that benchmark carries, however many flags appear on the supplier list. Fukushima in 2011 sent Asian spot prices to record highs. The 2022 European crisis pushed JKM above \$60 per MMBtu and left spot-exposed importers with costs that oil-indexed buyers largely avoided \citep{IEA2023}. What determines exposure in a stress year is the benchmark composition of the portfolio, and supplier count is a poor proxy for it.
+
+LNG contract formulas are confidential, but the prices they produce are published each month in Taiwan's customs records. I use those records to build delivered CIF import prices by supplier and regress each route on a lagged three-month Brent average and the Japan Korea Marker (JKM) jointly. Two questions drive the design: once spot conditions are held constant, does oil still carry explanatory power, and once oil is held constant, does JKM? The answers differ substantially across suppliers.
+
+Qatar's delivered price moves with Brent and against JKM, which is the signature of oil indexed contracting. When regional spot prices spike, the oil linked buyer is largely insulated. Papua New Guinea shows a balanced mix of both benchmarks. Australia, Indonesia, and Malaysia tilt strongly toward JKM, and a one-dollar rise in Asian spot prices lifts their delivered prices by roughly fifty to sixty cents. The United States, once cargo delivery timing is aligned, passes Henry Hub through at close to dollar for dollar. Russia loads more heavily on JKM than on Brent.
+
+Taiwan's supplier portfolio therefore spans meaningfully different pricing environments. The contribution of this paper is to measure that heterogeneity and draw out what it means for procurement strategy.
+
+\section[Literature Review]{Literature Review}
+
+\subsection{Long-Term Contracts and Oil Indexation in Asian LNG}
+
+Asian LNG trade is built on long-term bilateral contracts. Liquefaction, shipping, and regasification are capital-intensive, and lenders typically require long-term offtake agreements before financing can close \citep{Hartley2015}. \citet{BritoHartley2007} show that expectations about future supply and demand shape how these contracts are structured. Spot and short-term trade has grown to 36 percent of global LNG volumes, but long-term contracts remain the backbone of Asian flows.\footnote{GIIGNL, \emph{The LNG Industry: GIIGNL Annual Report 2025 Edition}, p.~22. Available at \href{https://www.giignl.org/annual-report}{https://www.giignl.org}.}
+
+Traditional Asian contracts embed oil indexation in a linear pricing formula, $P_{LNG} = A X + B$, where $X$ is a lagged crude benchmark, $A$ captures pass-through, and $B$ absorbs delivery premia \citep{ChoiHeo2017}. \citet{HartleyMedlockRosthal2008} and \citet{HartleyMedlock2014} ground the formula in competition at the margin between oil and gas in end-use markets such as power generation. \citet{Vivoda2014} documents that Asian LNG pricing remained predominantly oil-linked well into the 2010s. \citet{Stern2014} argues the economic rationale had weakened before 2010, but supply security concerns and legacy portfolios kept the system intact. Delivery terms, destination restrictions, take-or-pay provisions, and price review clauses all shape how a benchmark translates into a realized price, and they have grown more consequential as market liquidity has deepened \citep{Hartley2015, HartleyRecentDevelopments2014, Ason2019}.
+
+\subsection{The Rise of JKM and Mixed Pricing}
+
+Pressure on oil indexation intensified after 2011. Fukushima forced Japanese utilities to replace nuclear generation with LNG at oil-parity prices, and the search for alternative pricing structures accelerated \citep{RogersStern2014, Vivoda2014}. The Japan Korea Marker (JKM), S\&P Global's spot price assessment for Northeast Asian LNG, emerged as the leading regional reference. \citet{AlimHartleyLan2018} show that JKM reflects inter-fuel competition in Asia and can serve as a more informative reference than oil. \citet{ZhangYangWuLuo2023} conclude that JKM can be more efficient as a contract benchmark, though oil indexation retains a risk management role when spot liquidity is thin. \citet{RitzEtAl2023} document that convergence toward a single hub-based benchmark remains elusive because buyers and sellers hold conflicting incentives; the coexistence of oil-linked and spot-linked contracts looks like an equilibrium. \citet{ShiVariam2016} add that destination flexibility may matter as much as benchmark reform. For this paper, that caveat matters: a stronger JKM fit in the customs data may partly reflect cargo flexibility, and not only a formula change.
+
+\subsection{Empirical Evidence on LNG Pricing}
+
+Empirical work on LNG pricing is thin because contract terms are confidential. The closest precedent is \citet{Agerton2017}, who uses supplier-level customs data to recover average pricing relationships and shows that informative benchmark signals can be extracted from delivered prices even without disclosed formulas. \citet{Agerton2017} also cautions that full-sample estimates warrant care when pricing terms shift mid-sample through contract renegotiation. \citet{ChoiHeo2017} establish levels estimation as the appropriate specification: the resulting pass-through coefficients map directly onto the linear contract formulas. \citet{Ason2019} documents the rise of price review clauses and arbitration, which motivates the contract timing controls used here.
+
+\subsection{Research Contribution}
+
+This paper contributes to the LNG pricing literature in two ways. First, it brings Taiwan into a literature focused mainly on Japan and Korea. Second, it shifts the discussion from supplier diversification to pricing diversification. Using Taiwan's customs data, I show that a broader supplier base does not necessarily diversify benchmark exposure. The largest differences across routes appear on the spot side, not the oil side. This distinction mattered during the 2022--2023 energy crisis, when pricing structure shaped import costs more than supplier geography \citep{IEA2023}.
+
+\section[Data]{Data}
+
+\subsection{Trade Data and LNG Import Price Construction}
+
+I draw monthly trade records from the Taiwan Customs Administration's online trade statistics portal.\footnote{Available at \href{https://portal.sw.nat.gov.tw/PPL/eng}{https://portal.sw.nat.gov.tw}. The commodity classification is HS~2711.11.00.00 (liquefied natural gas).} For each month and supplier I collect total CIF import value in U.S.\ dollars and total quantity in metric tons. The supplier-level CIF import price is value divided by quantity, converted from USD per metric ton to USD per MMBtu at a thermal factor of 52 MMBtu per metric ton.\footnote{LNG heating values vary across suppliers. Using 52~MMBtu/MT rescales coefficient magnitudes, but it should not materially affect relative model fit or benchmark rankings.} I refer to the converted series as Taiwan's \emph{LNG import price}.
+
+The series aggregates every cargo from a given supplier in a month, so it reflects the average price of that supplier's contract portfolio, not any single confidential agreement. When oil-indexed, hub-linked, and spot-priced cargoes coexist within one supplier, the observed import price blends them. This is a standard limitation of customs-based LNG pricing studies, and the estimated coefficients should be read with that in mind \citep{Agerton2017}. Months with fewer deliveries are noisier, but the noise affects precision and should not bias the coefficients systematically.
+
+\subsection{Selection of Supplier Countries}
+
+Seven routes carry the analysis: Qatar, Papua New Guinea, Australia, Indonesia, Malaysia, the United States, and Russia. These are the suppliers with enough sustained deliveries to support the joint benchmark regressions and, where relevant, route specific contract timing controls. Brunei is kept in the appendix because its sample is shorter and the results are too fragile to carry weight. The descriptive supplier share and concentration figures use the full customs history from 2003 onward; the route regressions begin in July 2014, the first month from which the JKM series is continuous at monthly frequency. Smaller or more irregular suppliers such as Nigeria and Oman are omitted because their delivery patterns are intermittent. Table~\ref{tab:data_summary_stats} summarizes the benchmark samples for the seven route analysis.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.96}
+\captionsetup{skip=3pt}
+\input{data_summary_stats_table.tex}
+\caption{Supplier Sample Summary}
+\label{tab:data_summary_stats}
+\begin{minipage}{0.92\textwidth}
+\vspace{0.2em}
+\footnotesize \textit{Notes:} \(T\) is the number of monthly observations. Mean and variance are computed from the LNG import price series in USD/MMBtu.
+\end{minipage}
+\end{table}
+
+Figure~\ref{fig:supplier_share_mix} shows annual quantity shares for the eight retained suppliers and the residual share of others. These routes account for most of Taiwan's LNG imports over the sample, but their relative shares shift materially. Australia rises, while Papua New Guinea and the United States enter later.
+
+\begin{figure}[H]
+\centering
+\captionsetup{skip=5pt}
+\caption{Taiwan's LNG Import Shares by Supplier}
+\label{fig:supplier_share_mix}
+\includegraphics[width=0.99\textwidth,height=0.26\textheight,keepaspectratio]{supplier_market_share_mix.png}
+\begin{minipage}{0.98\textwidth}
+\vspace{0.25em}
+\footnotesize \textit{Source:} MOEA Energy Administration and Taiwan customs data.
+\end{minipage}
+\end{figure}
+
+Figure~\ref{fig:diversification_hhi_suppliers} traces Taiwan's supplier diversification. Following \citet{Vivoda2019}, I use the Herfindahl-Hirschman Index (HHI) as a concentration measure. I show HHI and supplier count as a 6 month centered moving average. Supplier count rises over the sample, while HHI declines.
+
+\begin{figure}[H]
+\centering
+\vspace{0.45em}
+\captionsetup{skip=6pt}
+\caption{Taiwan's LNG Supplier Concentration and Supplier Count}
+\label{fig:diversification_hhi_suppliers}
+\includegraphics[width=0.99\textwidth,height=0.34\textheight,keepaspectratio]{figure_hhi_and_suppliers.png}
+\end{figure}
+
+\subsection{Benchmark Prices}
+
+For non-U.S.\ routes, the common oil benchmark is a lagged three-month Brent moving average, and the common spot benchmark is JKM. Brent is a reasonable proxy for the oil linkage that JCC formulas encode. For the United States, the main benchmark is Henry Hub lagged two months. Brent comes from the EIA monthly spot price series (FOB, dollars per barrel). Henry Hub is the EIA Henry Hub series. JKM---the Japan Korea Marker---is the principal price assessment for LNG delivered to Northeast Asia, sourced from S\&P Global Platts. Platts assesses it through the Market-on-Close process using daily cargo bids and offers for prompt delivery.\footnote{S\&P Global Platts publishes the JKM as a daily spot price assessment; the series used here is the monthly average of daily assessments over each calendar month.}
+
+A significant coefficient on lagged Brent is evidence of oil comovement in delivered prices, not proof that a contract is literally written off Brent. A significant Henry Hub coefficient on the U.S.\ route is evidence that delivered U.S.\ cargoes retain a Henry Hub pricing component once delivery timing is aligned. A significant JKM coefficient is evidence of spot-price comovement, and does not imply a pure spot deal.
+
+\section[Methodology]{Methodology}
+
+The empirical strategy is a joint regression design estimated separately for each of the seven suppliers. For each route, Taiwan's delivered CIF import price is regressed jointly on the supplier's benchmark and on JKM:
+\begin{equation}
+P_{rt} = \alpha_r + \beta_r B_{rt} + \gamma_r JKM_t + u_{rt},
+\label{eq:joint}
+\end{equation}
+where $P_{rt}$ is Taiwan's delivered CIF price from supplier $r$ in month $t$, $B_{rt}$ is the route specific benchmark, and $JKM_t$ is the regional spot reference. For non U.S. routes, $B_{rt}$ is the lagged three month Brent average, denoted $\overline{Brent}_{t-1}^{(3)}$. For the United States, $B_{rt}$ is Henry Hub lagged two months, which matches the typical 6 to 8 week transit time from the Gulf Coast to Taiwan.
+
+Where in sample GIIGNL contract events exist, I estimate the fuller timing controlled specification:
+\begin{equation}
+P_{rt} = \alpha_r + \beta_r B_{rt} + \gamma_r JKM_t + \sum_{k=1}^{K_r}\eta_{kr} D_{krt} + u_{rt},
+\label{eq:joint_timing}
+\end{equation}
+where $D_{krt}$ denotes route specific contract start and expiry step controls. This is the preferred specification wherever the controls are available, because it tests whether the benchmark readings survive once contract transitions are absorbed directly in the regression.
+
+The joint design mirrors how LNG pricing actually works, since contract formulas tie delivered price to one or more benchmarks simultaneously. A route where only the oil benchmark is significant is oil led, one where only JKM is significant is spot linked, and one where both are significant carries a mixed pricing structure.
+
+\subsection{Specification in Levels}
+
+Following \citet{ChoiHeo2017} and \citet{Agerton2017}, I estimate equation~(\ref{eq:joint}) in levels. A levels regression reflects how LNG contracts are written: a slope coefficient on a benchmark price plus a constant. The estimated $\beta_r$ and $\gamma_r$ can be read as pass through in dollars per MMBtu. The coefficients remain reduced form, as customs data absorbs freight and delivery premia alongside benchmark linkage. I also considered a log log specification, but log log would deliver elasticities, which does not map cleanly to linear contract formulas. The Ramsey RESET test supports my levels choice, as the null is not rejected for any route in levels, while logs are rejected for four (see Section~\ref{sec:diagnostics} and Appendix~7a).
+
+\subsection{Contract Timing Controls}
+
+Long-term LNG contracts do not start or expire on the same date. Therefore, I build step controls from the supply agreements catalogued in GIIGNL reports. When an identified agreement comes into force during the sample, the corresponding control turns on in that month and remains active. When a contract expires, the control activates in the first full month after expiry. Routes with multiple events carry one step control per event.
+
+The GIIGNL dates correspond to named supply agreements, which are the most plausible sources of route-specific pricing shifts in Taiwan's customs data. I therefore prefer contract timing controls to purely statistical break tests. Methods such as Bai-Perron \citep{BaiPerron2003} identify breaks when residual variance drops on either side of a candidate date, but they cannot separate a genuine contract renegotiation from a transient global price episode. Because the break dates are chosen from the data, the estimated breaks can shift across specifications and may absorb common macroeconomic shocks. I report a slope-shift sensitivity in Appendix~1 that interacts the benchmark terms with the same contract timing controls as a diagnostic because several routes lose within-regime observations once the contract events are split out.
+
+\subsection{Inference and Diagnostics}\label{sec:diagnostics}
+
+ADF tests on Brent MA(3) and JKM over the full 2014--2026 sample give mixed results in levels and first differences. That is common for monthly commodity prices over finite samples that include episodes such as the 2020 COVID collapse and the 2022 energy crisis. I therefore estimate the main models in levels and report route level ADF, KPSS, and Phillips-Ouliaris diagnostics in Appendices~1 and~2. Taken together, those diagnostics support reading the levels regressions as long run pricing relationships and not spurious correlations.
+
+Monthly LNG prices are persistent, and several route regressions show serial correlation. Hence, I report Newey-West standard errors with a four lag bandwidth throughout. Benchmark correlation is also structural, since Brent or Henry Hub and JKM often move together at the monthly frequency. I read the coefficients as conditional loadings and report VIFs from the timing controlled regressions, rather than dropping either benchmark. A negative conditional JKM coefficient does not mean spot prices literally lower contract prices; it means the route's residual comovement with JKM is negative once the oil benchmark is held fixed.
+
+The levels specification follows the linear structure of LNG contracts and is also supported by the RESET test, which does not reject levels for any route at the 5 percent level. For the oil benchmark, I use Brent MA(3) lagged one month for non U.S. routes and Henry Hub lagged two months for the United States. These choices follow contract timing and perform well in the lag comparison reported in Appendix~7. The route readings are not sensitive to small changes in the lag window.
+
+To move from levels to dynamic specifications, I report a Phillips-Ouliaris residual based cointegration test for the fullest available levels regression on each route. Let
+\begin{equation}
+\hat{u}_{rt}=P_{rt}-\hat{\alpha}_r-\hat{\beta}_r B_{rt}-\hat{\gamma}_r JKM_t-\hat{\eta}_r D_{rt},
+\end{equation}
+where $D_{rt}$ denotes any route-specific contract timing controls included in the fullest available levels specification. I also report a Phillips-Ouliaris residual based cointegration test for the fullest available levels regression on each route, after partialing out any timing controls. The supportive results justify reading the levels model as a stable long run relationship and motivate my dynamic specifications that follow.
+
+\subsection{Dynamic OLS Specifications}
+
+Following \citet{Agerton2017}, I estimate a joint Dynamic OLS for each route:
+\begin{equation}
+P_{rt} = \alpha_r + \beta_r B_{rt} + \gamma_r JKM_t
++ \sum_{\ell=0}^{p_r}\theta_{\ell r}\Delta B_{r,t-\ell}
++ \sum_{m=0}^{p_r}\kappa_{mr}\Delta JKM_{t-m}
++ \eta_r D_{rt} + \varepsilon_{rt},
+\end{equation}
+where $D_{rt}$ collects the same timing controls in the levels regression. The benchmark and JKM remain in levels, while their current and lagged first differences absorb short-run adjustment. I choose the common lag order $p_r \in \{0,\ldots,6\}$ with the lowest BIC among models that do not fail the Breusch-Godfrey test at the 5 percent level, if such models exist. Otherwise, I use the lowest BIC admissible model. I then estimate an autoregressive model that adds one lagged import price term. I report them in Appendix~3.
+
+\subsection{Limitations}
+
+Several limitations remain. First, the dependent variable is a CIF delivered price and hence carries variation in freight and delivery cost in addition to benchmark linkage. If spot demand spikes lift both cargo prices and vessel hire rates, the estimated $\hat\gamma_r$ coefficients may overstate the contract formula component of spot sensitivity, but this bias is bounded. LNG freight rates are volatile within a quarter, but have a low unconditional correlation with JKM at monthly frequency; the Baltic Exchange LNG Index and JKM correlate meaningfully only during extreme tightness. Since my paper's central finding is a cross-route ranking, freight bias would need to move routes very strongly to change the conclusions. Routes with similar voyage distances like Australia, Indonesia, Malaysia face similar freight comovement, which makes their relative comparison less sensitive to freight bias. Qatar's negative JKM loading is actually strengthened if freight adds positive JKM comovement to every route. Second, each monthly import price is an average across all cargoes from a supplier. If a route mixes oil-indexed, hub, and spot-priced cargoes, the coefficients only describe the average pricing environment and not any individual agreement. Third, my models are reduced form regressions. The coefficients identify how Taiwan's delivered prices comove with benchmarks, and not why the underlying contracts are structured as they are. Fourth, JKM is partly determined by aggregate Asian LNG demand, which Taiwan contributes to. This creates a simultaneity concern where Taiwan's procurement behavior could feed back into JKM, but the bias is bounded in reality. Taiwan accounts for roughly 6--7 percent of global LNG trade, and since JKM includes marginal cargo to other countries across Northeast Asia, Taiwan is effectively a price taker. This endogeneity concern would be more serious for a dominant buyer such as Japan or South Korea.
+
+\section[Results]{Results}
+
+\subsection{Route-Level Benchmark Loadings}
+
+Table~\ref{tab:route_summary} reports the joint benchmark regression results across the seven main routes. Every route carries statistically significant coefficients on both the oil benchmark and JKM, and no route cleanly ignores either one. This does not mean uniform pricing structures, because the direction and magnitude of each loading differ substantially across routes.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.94}
+\resizebox{0.98\textwidth}{!}{\input{route_summary_table.tex}}
+\caption{Headline route-level joint benchmark summary}
+\label{tab:route_summary}
+\begin{minipage}{0.96\textwidth}
+\vspace{0.25em}
+\scriptsize \textit{Notes:} ``Baseline'' reports the joint benchmark regression without contract timing controls. ``With timing controls'' adds step controls from contracts reported in GIIGNL annual reports. ``Both matter'' means both $\hat\beta_r$ and $\hat\gamma_r$ are statistically significant at the 5\% level in the joint regression. The ``Main reading'' column summarizes the fuller specification and indicates if the benchmark or JKM loading is larger in absolute value.
+\end{minipage}
+\end{table}
+
+Qatar is the clearest oil-leaning route. The Brent loading in the timing controlled specification is approximately 0.089, meaning a ten dollar increase in Brent lifts Qatar's delivered price by roughly eighty-nine cents per MMBtu, while the JKM coefficient is negative at about $-0.029$. Once Brent is held constant, a one-dollar rise in JKM is associated with a small decline in Qatar's delivered price, so the route moves against spot markets conditional on oil prices. This is a pattern that oil-indexed contracts would generate when regional spot volatility spikes without a corresponding move in Brent. However, the same pattern could also arise from unobserved price reviews that reset the formula during Brent--JKM divergences, or from demand-side factors specific to the Qatar bilateral relationship, but I consider this unlikely.
+
+Papua New Guinea sits near the middle, with Brent and JKM loadings of approximately 0.123 and 0.159, making it the most balanced pairing in the sample. The PNG LNG contract predates the regression sample entirely, so there is no within-sample contract event to control for. This suggests that the balanced pricing pattern reflects the underlying supply relationship and not a within-sample contract shift.
+
+Australia, Indonesia, and Malaysia all tilt strongly toward spot pricing. Australia's JKM loading of about 0.354 is more than three times its Brent loading of 0.107, Indonesia's JKM loading of 0.552 is about five times its Brent loading of 0.104, and Malaysia sits nearby with a JKM loading of 0.524 against a Brent loading of 0.116. In practical terms, a one dollar increase in Asian spot prices lifts Taiwan's delivered prices from each of these three routes by fifty to sixty cents, which is a significant pass-through. Although spot exposure dominates, none of the three routes is purely spot linked, as oil comovement still survives in all three after the timing controls.
+
+The United States illustrates why benchmark alignment matters for interpretation. U.S.\ Gulf Coast LNG takes roughly six to eight weeks to reach Taiwan, so contracts that reference Henry Hub at the point of loading do not correspond to Henry Hub observations in the customs data in the same month. Once delivery lag is corrected with Henry Hub lagged two months, the Henry Hub loading in the contract timing controlled model rises to 1.070 and the JKM loading falls to 0.088. This makes the U.S.\ route Henry Hub dominant. The relationship is also statistically the cleanest of the seven routes, with Breusch-Godfrey failing to reject the null of no autocorrelation.
+
+Russia loads more heavily on JKM (0.152) than on Brent (0.075), placing it among the more spot sensitive routes in the sample, though some caution is warranted. Russia's contract timing controls cover both a 2017 start event and a 2023 expiry, with the latter marking the end of Sakhalin LNG deliveries following sanctions-related portfolio changes. The spot dominant reading survives both controls, but the route is less sharply estimated than Qatar or the United States.
+
+The pattern across routes is clear. The JKM side varies much more across routes than the oil side does. Across non-U.S.\ routes, timing controlled benchmark coefficients lie in a narrow band from 0.075 to 0.143, while the JKM coefficients span from $-0.032$ for Qatar to 0.585 for Indonesia. Taiwan's supplier diversification has produced a portfolio in which oil side pass through is evident almost everywhere, while spot sensitivity differs sharply across suppliers.
+
+An illustrative upper-bound counterfactual shows how much this spot-side dispersion can matter in a stress year. Weighting each route's timing-controlled JKM coefficient by its 2023 import share yields an aggregate JKM loading of 0.167. Restricting the calculation to the seven main routes, which covered 92.97 percent of Taiwan's 2023 LNG imports, gives a covered-route loading of 0.180. Applying that loading to an \$18/MMBtu rise in JKM, roughly the increase in the annual average between 2021 and 2022, implies a spot-side effect of about \$3.23/MMBtu on the covered portion of Taiwan's delivered import price. A stylized counterfactual that assigns those same covered volumes Qatar's JKM loading instead implies about $-\$0.58$/MMBtu. The gap between the two, \$3.81/MMBtu, applied to roughly 18.7 million tons of covered 2023 imports, is consistent with an illustrative upper-bound cost difference of about \$3.7 billion.\footnote{This calculation is an illustrative upper bound and not a precise prediction. The JKM loading is estimated with uncertainty, and the 95\% confidence intervals on coefficients are wide enough to change the figure. Moreover, replacing all covered volume with Qatar's JKM loading is infeasible in reality.}
+\subsection{Cross-Route Comparison: Pooled Regression and Equality Effects Tests}
+
+I also ask whether the differences in benchmark and JKM loadings are statistically distinguishable, or whether they could be explained by sampling variation. Therefore, I estimate a pooled regression that stacks all seven routes, interacts each route indicator with both benchmark terms, and tests coefficient equality across routes under a month-clustered covariance matrix.
+
+The specification is
+\begin{equation}
+P_{rt} = \sum_{r} \alpha_r \mathbf{1}[r] + \sum_{r} \beta_r \mathbf{1}[r] B_{rt} + \sum_{r} \gamma_r \mathbf{1}[r] JKM_t + \varepsilon_{rt},
+\label{eq:pooled}
+\end{equation}
+where $\mathbf{1}[r]$ is a route indicator, $N = 789$, and standard errors are clustered by month. This pooled design reproduces the route-level point estimates from the separate regressions while placing them in a single covariance matrix to support equality effects tests across routes. I report the pooled estimates in Table~\ref{tab:pooled}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\resizebox{0.98\textwidth}{!}{\input{pooled_regression_table.tex}}
+\caption{Pooled regression with route-by-benchmark interaction terms ($N = 789$)}
+\label{tab:pooled}
+\begin{minipage}{0.97\textwidth}
+\vspace{0.3em}
+\scriptsize \textit{Notes:} Equation~(\ref{eq:pooled}) stacks all seven routes with route fixed effects and route-specific benchmark and JKM loadings. Standard errors are clustered by month. The benchmark term is Brent MA(3) lagged one month for non-U.S.\ routes and Henry Hub lagged two months for the U.S.\ route. The overall adjusted $R^2$ is reported for the Qatar row only and applies to the full pooled regression. {*}{*}{*}$p<0.01$.
+\end{minipage}
+\end{table}
+
+I use the pooled design to test whether specific pairs of routes carry statistically equal loadings. Table~\ref{tab:wald} reports four equality effects tests selected to illustrate my central claim.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.0}
+\resizebox{0.82\textwidth}{!}{\input{wald_tests_table.tex}}
+\caption{Equality Effects Tests for Cross-Route Coefficient Equality}
+\label{tab:wald}
+\begin{minipage}{0.82\textwidth}
+\vspace{0.3em}
+\scriptsize \textit{Notes:} Each row reports an equality effects test for the named coefficient across the two routes, $F = (\mathbf{R}\hat\theta)^\top (\mathbf{R}\hat{V}\mathbf{R}^\top)^{-1}(\mathbf{R}\hat\theta)$, using the month-clustered covariance matrix from equation~(\ref{eq:pooled}). The statistic has one degree of freedom in the numerator, and $p$-values are from the $F(1, N-K)$ distribution.
+\end{minipage}
+\end{table}
+
+There are two main findings. First, the benchmark loadings are not statistically different between Qatar and Indonesia or between Qatar and Australia. Second, the JKM loadings are sharply different across routes, including between Indonesia and Papua New Guinea and between Qatar and Russia. Taken together, these tests show that the strongest cross-route heterogeneity lives on the JKM side. Taiwan's pricing risk is concentrated in spot market exposure that varies substantially across different suppliers.
+
+\subsection{What Contract Timing Controls Add}
+
+The contract timing controls clarify each route without collapsing the differences across routes. Qatar remains oil dominant even after the 2022 contract controls. The United States remains Henry Hub dominant once cargo timing is aligned. Russia remains spot leaning after the 2017 entry and 2023 exit of Sakhalin supply arrangements are absorbed directly. Australia, Indonesia, and Malaysia stay spot leaning once their respective timing shifts are controlled, but none turns into a pure JKM route.
+
+Papua New Guinea is informative because the PNG LNG contract predates the customs sample, so there is no within sample timing event to control for, and the route is still mixed and balanced. Some of the differences across routes reflect observable contract transitions, but Taiwan's pricing heterogeneity does not reduce to any single calendar break or a clean transition from oil to spot indexation.
+
+Appendix~1 shows that several event routes exhibit slope shifts around contract dates, so the coefficients with timing controls are best read as average within route loadings, and not as invariant contract slopes over the full sample. Appendix~2 shows that the Phillips-Ouliaris cointegration diagnostic is supportive for all seven main routes, which supports my dynamic specifications in Appendix~3. The dynamic models leave the core route story intact. Qatar remains oil leaning, Australia and Malaysia remain spot leaning mixed routes, the United States remains Henry Hub heavy, and Indonesia becomes JKM only once lagged benchmark differences are added. Papua New Guinea remains mixed and balanced. Russia continues to load on both benchmarks. The main heterogeneity across routes lives on the regional spot market side.
+
+\subsection{Diagnostics and Robustness}
+
+Table~\ref{tab:vif_diagnostic} reports the multicollinearity and inference diagnostics for all seven routes.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.0}
+\resizebox{0.98\textwidth}{!}{\input{vif_diagnostic_table.tex}}
+\caption{Benchmark correlation, VIF, and residual diagnostic summary}
+\label{tab:vif_diagnostic}
+\begin{minipage}{0.97\textwidth}
+\vspace{0.3em}
+\scriptsize \textit{Notes:} Corr$(B, JKM)$ is the sample correlation between the route's main benchmark and JKM over the regression sample. VIF$(B)$ and VIF$(JKM)$ are model-based variance inflation factors from the preferred levels regression. BG $p$-value is from a Breusch-Godfrey test at four lags on the preferred levels regression residuals; values below 0.05 indicate residual autocorrelation and confirm that Newey-West HAC standard errors are warranted. PO $p$ is the Phillips-Ouliaris residual-based cointegration test. Entries reported as $\leq 0.01$ hit the lower bound returned by the test implementation.
+\end{minipage}
+\end{table}
+
+The VIFs are moderate. For non-U.S.\ routes they range from 1.81 to 3.99, and the United States at 2.60 for the benchmark term and 2.71 for JKM. This is meaningful multicollinearity but not severe enough to prevent interpretation. The Breusch-Godfrey test confirms residual autocorrelation in four preferred levels regressions at the 5 percent level, which validates my use of HAC standard errors over standard OLS inference. ADF, KPSS, and Phillips-Ouliaris diagnostics point in the same direction, showing that the data are not cleanly stationary, but the levels relationships are consistent with cointegration. Appendix~1 reports a slope-shift sensitivity based on benchmark-by-contract interactions, while Appendix~3 reports the selected lag structures and BG statistics for both dynamic specifications. The dynamic selection rule reduces residual autocorrelation where the data allow it, but HAC inference remains necessary.
+
+I show regression tables for the baseline, timing-controlled, Dynamic OLS, and Dynamic OLS with autoregression specifications side by side for each supplier in the Appendix, and the estimated error term plots in Appendix~5 to visualize residual behavior.
+
+\section[Conclusion]{Conclusion}
+
+Taiwan's energy situation is unusual. As a small island economy with no domestic fossil fuel production, Taiwan runs the world's most concentrated advanced semiconductor industry on power that is increasingly reliant on imported LNG. The last nuclear reactor is gone, and LNG now accounts for over half of electricity generation, which makes a bad procurement decision a major liability.
+
+The standard response has been supplier diversification. Just spread volumes across Qatar, Australia, Indonesia, Malaysia, Papua New Guinea, the United States, and smaller suppliers, and hope that no single disruption can take down the whole chain. This instinct is sound but incomplete.
+
+The main finding is that supplier geography and benchmark exposure are not the same thing. Taiwan has diversified its suppliers, but it has not diversified price risk to the same extent. Oil linked benchmarks, with Henry Hub for the United States, remain visible across most routes. The largest differences sit on exposure to the regional spot market. Qatar's delivered prices are the most oil leaning in realized behavior, and Papua New Guinea is more balanced. Australia, Indonesia, Malaysia, and Russia are more JKM leaning, and the United States loads more heavily on Henry Hub than on JKM. Overall, the supply map is diverse, but the benchmark map is much less so.
+
+The portfolio weighted JKM loading across Taiwan's seven main routes is approximately 0.180. During the 2021--2022 energy crisis, this exposure is consistent with roughly \$3.7 billion in additional import bill relative to a counterfactual portfolio that carries Qatar's JKM loading, as described in Section~5.\footnote{The aggregate magnitude is a stylized upper bound counterfactual, and it should not be read as a literal welfare estimate.} Supplier diversification alone did not protect Taiwan from that spot side exposure. Benchmark composition remained central.
+
+Three things follow for policy. 
+
+First, measure what matters. Monitoring benchmark exposure alongside supplier concentration gives policymakers a sharper read on where the cost vulnerabilities actually are. 
+
+Second, evaluate new contracts on pricing architecture along with origin. One feasible strategy would be to procure more LNG from American suppliers that price their gas with Henry Hub, which Taiwan has been moving towards. Of course, this is easier said than done since project offtakers are incentivized to maximize netbacks on their investment. Current U.S. liquefaction facilities are also running at capacity, which makes it harder for Taiwan to secure Henry Hub linked volumes on favorable terms.
+
+Third, attend to the contract features that interact with benchmark choice. Price review provisions determine how quickly a formula can adapt when market conditions shift, destination flexibility determines whether Taiwan can redirect cargoes to capture arbitrage opportunities, and FOB versus DES terms determine who bears the freight cost and how the benchmark is applied at origin versus delivery. These are all negotiable, and a procurement strategy that optimizes the benchmark alone while ignoring them is missing part of the picture.
+
+None of this is straightforward in practice. CPC Corporation is a state-owned enterprise whose procurement decisions require government approval and face political pressures unlike a purely commercial buyer. Expanding oil-indexed supply during a domestic energy transition carries its own political risk. Contracts with oil-price exposure are harder to defend publicly when crude prices spike. A Taiwan Strait contingency further changes that in ways these regressions cannot capture, because the binding risk in a blockade scenario is physical supply disruption, and not benchmark mismatch. FOB contracts that transfer risk to the buyer at loading may leave Taiwan more risk-exposed than DES terms that keep the seller responsible through delivery.
+
+Taiwan's LNG portfolio contains meaningfully different pricing environments, and the dominant source of risk dispersion is JKM exposure rather than the oil side. This is a tractable policy problem, but whether it is being treated as one is the harder question.
+
+\end{mainf}
+%-------------------------------------------
+
+\begin{bibliof}
+\bibliography{bibliography}
+\end{bibliof}
+
+\begin{append}
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 1: Diagnostics}
+
+\clearpage
+\newgeometry{left=0.35in,right=0.35in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\normalsize\textbf{Appendix 1: Diagnostics}\par
+\vspace{0.35em}
+\resizebox{0.98\linewidth}{!}{\input{diagnostic_summary_table.tex}}
+
+\vspace{0.45em}
+\begin{minipage}{0.98\linewidth}
+\footnotesize \textit{Notes:} The table reports the core diagnostics used in the joint benchmark design. Where a route has an in-sample contract event, the reported specification is the timing-controlled version. ``BG p'' is the Breusch-Godfrey test at four lags. ``ADF'' and ``KPSS'' are route-price stationarity tests. ``Slope-shift p'' is a joint test on the benchmark-by-contract interaction terms in a timing sensitivity specification; ``No event'' means the route has no in-sample contract timing event. Entries reported as $\leq 0.01$ or $\geq 0.10$ hit the bounds returned by the test implementation.
+\end{minipage}
+\end{center}
+\appendixbottompagenumber
+\end{landscape}
+\restoregeometry
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 2: Cointegration}
+
+\clearpage
+\newgeometry{left=0.35in,right=0.35in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\normalsize\textbf{Appendix 2: Cointegration}\par
+\vspace{0.35em}
+\resizebox{0.98\linewidth}{!}{\input{cointegration_summary_table.tex}}
+
+\vspace{0.45em}
+\begin{minipage}{0.98\linewidth}
+\footnotesize \textit{Notes:} For each route, the Phillips-Ouliaris test is applied to the fullest available levels regression after partialing out any timing controls. ``Supportive'' means the $p$-value is below 0.05. Entries reported as $\leq 0.01$ hit the lower bound returned by the test implementation.
+\end{minipage}
+\end{center}
+\appendixbottompagenumber
+\end{landscape}
+\restoregeometry
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 3: Joint Dynamic Model Summary}
+
+\clearpage
+\newgeometry{left=0.35in,right=0.35in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\normalsize\textbf{Appendix 3: Joint Dynamic Model Summary}\par
+\vspace{0.35em}
+\resizebox{0.98\linewidth}{!}{\input{dynamic_model_summary_table.tex}}
+
+\vspace{0.45em}
+\begin{minipage}{0.98\linewidth}
+\footnotesize \textit{Notes:} The table reports the third and fourth models for each main route. The first is a joint Dynamic OLS with the benchmark and JKM in levels and current plus lagged first differences of both terms. The second adds one lag of the route price. Both use the same benchmark definition as the levels regressions and the same route-specific contract timing controls where available. The lag order is chosen over $p \in \{0,\ldots,6\}$ by BIC, subject to the Breusch-Godfrey screen when possible. ``Reading'' applies the same benchmark-versus-JKM significance classification to the level benchmark and level JKM terms.
+\end{minipage}
+\end{center}
+\appendixbottompagenumber
+\end{landscape}
+\restoregeometry
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 4: Route-Level Regression Tables}
+
+\appendixcountrytablepage{Appendix 4(a): Qatar Joint Route Regression Table}{stargazer_qatar_full.tex}
+\appendixcountrytablepagescaled{Appendix 4(b): Papua New Guinea Joint Route Regression Table}{stargazer_papua_new_guinea_full.tex}{0.93}
+\appendixcountrytablepage{Appendix 4(c): Australia Joint Route Regression Table}{stargazer_australia_full.tex}
+\appendixcountrytablepage{Appendix 4(d): Indonesia Joint Route Regression Table}{stargazer_indonesia_full.tex}
+\appendixcountrytablepage{Appendix 4(e): Malaysia Joint Route Regression Table}{stargazer_malaysia_full.tex}
+\appendixcountrytablepage{Appendix 4(f): United States Joint Route Regression Table}{stargazer_united_states_full.tex}
+\appendixcountrytablepage{Appendix 4(g): Russia Joint Route Regression Table}{stargazer_russia_full.tex}
+\appendixcountrytablepagescaled{Appendix 4(h): Brunei Joint Route Regression Table}{stargazer_brunei_full.tex}{0.93}
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 5: Estimated Error Terms by Route}
+
+\appendixfullpagegraphic{Appendix 5: Estimated Error Terms by Route}{joint_model_error_terms_by_route.pdf}{Each panel plots the estimated error term from the fullest route level joint benchmark regression available for one supplier route. Where applicable, this is the specification with timing controls rather than the baseline regression. These plots are descriptive diagnostics: they show when the simple benchmark decomposition still leaves unusually large residual pricing episodes unexplained.}
+
+\chapter*{\Large Appendix 6: Contract Evidence}
+\addcontentsline{toc}{chapter}{Appendix 6: Contract Evidence}
+\phantomsection
+\label{app:contract_evidence}
+\vspace{-0.5em}
+
+GIIGNL's annual reports provide useful context for Taiwan's procurement portfolio.\footnote{See GIIGNL annual report companion data tables for 2020, 2023, 2024, and 2025, available at \href{https://www.giignl.org/annual-report}{https://www.giignl.org}.} I identify 16 contract entries involving Taiwan or CPC, 11 of which were in force in 2024. They span project specific contracts tied to named liquefaction projects or source locations, portfolio supply contracts that can be fulfilled from a seller's broader LNG portfolio, and one joint JERA/CPC purchase, under both DES and FOB terms. Table~\ref{tab:giignl_taiwan_contracts} summarizes them.
+
+\input{giignl_taiwan_contracts_table.tex}
+
+These entries show that supplier series in the customs data come from different contracting settings. Qatar appears through two legacy RasGas contracts and a later QatarEnergy contract. Indonesia includes the legacy Bontang LNG contract, reported at 1.84 MTPA from 1998 to 2017, which underlies the Indonesian expiry control. Malaysia includes the legacy Malaysia LNG Dua contract, reported at 2.0 MTPA through 2020, which is why the Malaysian route should not be read as a purely recent spot construct. U.S.\ exposure includes both project specific and portfolio sales. Australian exposure combines named projects with the reassigned Chevron volume that public reporting links to Gorgon supply. Portfolio contracts and mixed DES/FOB terms also mean that the observed CIF import price is a delivered portfolio average, not a direct observation of a single contract formula. Because GIIGNL does not disclose slope coefficients, benchmark formulas, price review outcomes, or cargo level allocation, I use these data to interpret differences in benchmark fit across suppliers rather than as direct evidence on contract indexation.
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix 7: Functional Form and Lag Robustness}
+
+\clearpage
+\newgeometry{left=0.35in,right=0.35in,top=0.4in,bottom=0.4in}
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\normalsize\textbf{Appendix 7: Functional Form and Lag Robustness}\par
+\vspace{0.45em}
+
+\begin{minipage}[t][0.36\textheight][t]{0.48\linewidth}
+\centering
+\normalsize\textbf{Appendix 7(a): RESET Test}\par
+\vspace{0.25em}
+\resizebox{\linewidth}{!}{\input{levels_vs_logs_table.tex}}
+\vspace{0.25em}
+\begin{minipage}{\linewidth}
+\footnotesize \textit{Notes:} RESET $p$-values report Ramsey's specification test using $\hat{y}^2$ as the added regressor. A $p$-value above 0.05 indicates no evidence of misspecification.
+\end{minipage}
+\end{minipage}\hfill
+\begin{minipage}[t][0.36\textheight][t]{0.48\linewidth}
+\centering
+\normalsize\textbf{Appendix 7(b): BIC Lag Comparison}\par
+\vspace{0.25em}
+\resizebox{\linewidth}{!}{\input{lag_selection_table.tex}}
+\vspace{0.25em}
+\begin{minipage}{\linewidth}
+\footnotesize \textit{Notes:} For non-U.S.\ routes, columns report BIC from timing controlled levels regressions using Brent MA($k$) lagged one month. For the United States, columns report BIC for Henry Hub at lags $t-1$, $t-2$, and $t-3$. Lower BIC is better.
+\end{minipage}
+\end{minipage}
+
+\vspace{0.75em}
+\begin{minipage}{0.72\linewidth}
+\centering
+\normalsize\textbf{Appendix 7(c): Qatar JKM Sign Robustness Across Brent Lag Choices}\par
+\vspace{0.25em}
+\resizebox{\linewidth}{!}{\input{lag_sensitivity_table.tex}}
+\vspace{0.25em}
+\begin{minipage}{\linewidth}
+\footnotesize \textit{Notes:} Qatar's JKM coefficient stays negative and significant at the 5 percent level for all four Brent lag choices. Stars: {*}{*}{*}$p<0.01$, {*}{*}$p<0.05$, {*}$p<0.1$.
+\end{minipage}
+\end{minipage}
+\end{center}
+\appendixbottompagenumber
+\end{landscape}
+\restoregeometry
+
+\end{append}
+%-------------------------------------------
+\end{document}

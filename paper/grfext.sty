@@ -1,0 +1,26 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{grfext}[2026/04/02 Minimal local fallback]
+
+\RequirePackage{graphicx}
+
+\makeatletter
+
+\providecommand*\AppendGraphicsExtensions[1]{%
+  \begingroup
+  \edef\x{\endgroup
+    \noexpand\g@addto@macro\noexpand\Gin@extensions{,#1}}%
+  \x
+}
+
+\providecommand*\PrependGraphicsExtensions[1]{%
+  \begingroup
+  \edef\x{\endgroup
+    \def\noexpand\Gin@extensions{#1,\Gin@extensions}}%
+  \x
+}
+
+\providecommand*\RemoveGraphicsExtensions[1]{}
+
+\makeatother
+
+\endinput

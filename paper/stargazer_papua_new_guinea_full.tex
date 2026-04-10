@@ -1,0 +1,40 @@
+
+\begin{tabular}{@{\extracolsep{5pt}}lccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{3}{c}{\textit{Dependent variable:}} \\ 
+\cline{2-4} 
+\\[-1.8ex] & \multicolumn{3}{c}{LNG Import Price (USD/MMBtu)} \\ 
+ & Baseline & Dynamic OLS & Dynamic OLS + AR(1) \\ 
+\hline \\[-1.8ex] 
+ Lagged route price &  &  & $-$0.0173 \\ 
+  &  &  & (0.1070) \\ 
+  Brent MA(3), t-1 & 0.1230$^{***}$ & 0.1296$^{***}$ & 0.1153$^{***}$ \\ 
+  & (0.0136) & (0.0142) & (0.0337) \\ 
+  JKM & 0.1587$^{***}$ & 0.1596$^{***}$ & 0.2088$^{***}$ \\ 
+  & (0.0411) & (0.0515) & (0.0782) \\ 
+  Delta Brent MA(3), t-1 &  & $-$0.0848$^{**}$ & $-$0.0332 \\ 
+  &  & (0.0384) & (0.0501) \\ 
+  Delta Brent MA(3), t-1 (t-1) &  &  & 0.0014 \\ 
+  &  &  & (0.0637) \\ 
+  Delta Brent MA(3), t-1 (t-2) &  &  & $-$0.0152 \\ 
+  &  &  & (0.0650) \\ 
+  Delta JKM &  & $-$0.0727 & $-$0.1181 \\ 
+  &  & (0.1203) & (0.1553) \\ 
+  Delta JKM (t-1) &  &  & $-$0.1610 \\ 
+  &  &  & (0.1723) \\ 
+  Delta JKM (t-2) &  &  & $-$0.0917 \\ 
+  &  &  & (0.1054) \\ 
+  Constant & 0.8087 & 0.4125 & 0.9750 \\ 
+  & (0.6236) & (0.5390) & (1.1365) \\ 
+ \hline \\[-1.8ex] 
+Observations & 133 & 126 & 126 \\ 
+Adj. $R^2$ & 0.686 & 0.693 & 0.701 \\ 
+BG p-value & 0.058 & 0.009 & 0.008 \\ 
+PO p-value & <=0.01 &  &  \\ 
+Dynamic lag spec &  & Both difference terms 0-0 & Both difference terms 0-2 \\ 
+Autoregression &  & - & AR(1) \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{3}{r}{} \\ 
+\end{tabular} 
